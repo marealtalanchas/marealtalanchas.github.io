@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================
+  MARÉ ALTA LANCHAS · LANDING PAGE DO LINK DA BIO
+  ==========================================================
+  COMO PREENCHER (tudo fica no bloco CONFIG, no fim do arquivo):
+
+  1. [NÚMERO WHATSAPP]  → CONFIG.whatsapp = "5522999999999"
+     Só números: 55 (Brasil) + DDD + número. Sem espaço, traço ou "+".
+     Todos os botões de WhatsApp da página usam esse número.
+
+  2. [@ DO INSTAGRAM]   → CONFIG.instagram = "marealtalanchas" (sem o @)
+
+  3. LANCHAS
+     → CONFIG.lanchas: um item por lancha { nome, pessoas, desc, fotos, specs }.
+       Campo vazio não aparece na página (só a foto mostra placeholder).
+       Para ter mais cards, copie uma linha; para menos, apague.
+
+  4. FOTOS DAS LANCHAS
+     → Coloque as fotos na pasta "fotos/lanchas/" e liste os caminhos em  fotos: [...].
+       A 1ª foto é a capa do card; tocando no card abre a galeria com todas
+       as fotos, a descrição e o botão de WhatsApp.
+       Use JPG de até ~1200px de largura para a página continuar leve.
+
+  5. ROTEIRO ARRAIAL DO CABO
+     → CONFIG.arraial.pontos (ordem do passeio) e CONFIG.arraial.paradas.
+
+  Enquanto algum campo estiver em branco, ele aparece na página com
+  borda tracejada dourada, para você não esquecer de preencher.
+  ==========================================================
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maré Alta Lanchas</title>
+<meta name="claude:search" content="Landing page de link da bio para uma empresa de passeios de lancha e jet ski em Cabo Frio e Arraial do Cabo. Mostra apresentação, galeria de fotos, itens inclusos, vitrine de lanchas e jet ski, roteiros e informações do passeio, com botão de WhatsApp fixo. Visual náutico em azul marinho, branco e areia dourada.">
+<meta name="description" content="Passeios de lancha e jet ski em Cabo Frio e Arraial do Cabo. 7 horas de mar, churrasco feito pelo marinheiro e mais de 20 lanchas. Faça sua cotação pelo WhatsApp.">
+<meta property="og:title" content="Maré Alta Lanchas · Cabo Frio e Arraial do Cabo">
+<meta property="og:description" content="Passeios de lancha e jet ski com churrasco a bordo. Faça sua cotação pelo WhatsApp.">
+<meta property="og:image" content="https://marealtalanchas.com.br/fotos/proa-arraial.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c1f3a">
+<link rel="icon" type="image/png" href="fotos/logo.png">
+<link rel="apple-touch-icon" href="fotos/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: litorâneo, sofisticado e descontraído; frases curtas, CTA direto.
+   IDEA: um cartão de embarque de marina: faixas marinho/areia como bordos de uma lancha.
+   PICTURE: foto real da água cristalina vista da proa, sangrando a tela no topo.
+   COLOUR and TYPE: marinho #0c1f3a, branco, areia dourada #d9b779; Fraunces + Manrope.
+   LAYOUT: coluna única no celular, grids de 2-3 colunas no desktop, WhatsApp fixo. */
+:root{color-scheme:light dark;--navy:#0c1f3a;--navy2:#132b4f;--sand:#d9b779;--sand2:#f3e8d2;--wa:#25D366;
+--bg:light-dark(#ffffff,#0a1830);--ink:light-dark(#0c1f3a,#eef2f7);--mute:light-dark(#4a5a72,#a9b6c9);--card:light-dark(#f6f1e7,#132b4f);--line:light-dark(#e7dcc6,#22406b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,6vw,44px);margin-bottom:14px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(48px,7vw,88px) max(5vw,20px)}
+.lead{color:var(--mute);max-width:60ch}
+.ph{display:inline-block;border:1.5px dashed var(--sand);color:var(--sand);background:rgba(217,183,121,.08);border-radius:6px;padding:0 6px;font-weight:700;font-size:.92em}
+
+/* HERO */
+.hero{position:relative;min-height:min(92svh,820px);display:flex;align-items:flex-end;color:#fff;background:var(--navy)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,31,58,.35) 0%,rgba(12,31,58,0) 30%,rgba(12,31,58,.55) 60%,rgba(12,31,58,.96) 100%)}
+.hero .in{position:relative;z-index:1;width:100%;padding:0 max(5vw,20px) clamp(36px,6vw,72px)}
+.hero .logo{position:static;width:clamp(96px,22vw,130px);height:auto;margin-bottom:18px}
+.logo-f{width:84px;height:auto;margin:0 auto 12px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-weight:700;letter-spacing:.02em}
+.brand svg{width:44px;height:44px}
+.hero h1{font-size:clamp(44px,11vw,84px);max-width:11ch}
+.hero h1 span{color:var(--sand)}
+.tag{font-size:clamp(18px,3.4vw,22px);margin:16px 0 26px;max-width:32ch;color:#e6ecf5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.fab:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.btn-wa{background:var(--wa);color:#06331a;box-shadow:0 10px 30px rgba(37,211,102,.35)}
+.btn svg{width:24px;height:24px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:14px}
+.chips span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;color:#fff}
+
+/* SOBRE */
+.sobre .wrap{display:grid;gap:32px;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.nums div{border-top:2px solid var(--sand);padding-top:10px}
+.nums b{display:block;font-family:Fraunces,serif;font-size:clamp(30px,7vw,44px);line-height:1;color:var(--ink)}
+.nums small{font-size:14px;color:var(--mute)}
+.sobre figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-height:520px}
+.sobre figure img{width:100%;height:100%;object-fit:cover}
+@media(min-width:820px){.sobre .wrap{grid-template-columns:1.1fr .9fr}}
+
+/* INCLUSO */
+.incl{background:var(--navy);color:#fff}
+.incl .lead{color:#c3cede}
+.grid-i{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0}
+.it{background:var(--navy2);border:1px solid #22406b;border-radius:16px;padding:18px 16px}
+.it svg{width:36px;height:36px;color:var(--sand);margin-bottom:10px}
+.it b{display:block;font-size:16px;line-height:1.3}
+.it small{display:block;color:#a9b6c9;font-size:14px;margin-top:4px;line-height:1.4}
+.close{font-family:Fraunces,serif;font-size:clamp(22px,4.6vw,30px);line-height:1.2;color:var(--sand);max-width:26ch;margin:0}
+@media(min-width:820px){.grid-i{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* LANCHAS */
+.grid-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:26px}
+.lc{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.lc .ft{aspect-ratio:4/3;background:var(--navy)}
+.lc .ft img{width:100%;height:100%;object-fit:cover}
+.lc .ft.vazio{display:grid;place-items:center;text-align:center;padding:16px;color:var(--sand);background:repeating-linear-gradient(135deg,#0c1f3a 0 14px,#11284a 14px 28px);border-bottom:1.5px dashed var(--sand)}
+.lc .ft.vazio svg{width:46px;height:46px;margin:0 auto 6px;opacity:.85}
+.lc .ft.vazio small{display:block;font-size:13px;color:#c3cede;margin-top:2px}
+.lc .ft{position:relative;cursor:pointer}
+.nf{position:absolute;left:8px;bottom:8px;background:rgba(12,31,58,.85);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.ver{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;background:var(--navy);border:0;border-radius:999px;padding:0 14px;font:inherit;font-size:14px;font-weight:700;color:#fff;cursor:pointer}
+:root[data-theme=dark] .ver{background:var(--sand);color:var(--navy)}
+.lc .ft img{position:absolute;inset:0;object-fit:contain}
+.lc .tx a{display:block;width:fit-content}
+dialog#dlg{border:0;padding:0;border-radius:20px;width:min(560px,94vw);max-height:92svh;background:var(--bg);color:var(--ink);overflow:auto}
+dialog#dlg::backdrop{background:rgba(6,16,32,.75)}
+.dl-in{position:relative}
+.x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(12,31,58,.85);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.dl-s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--navy)}
+.dl-s img{flex:none;width:100%;height:min(62svh,600px);object-fit:contain;scroll-snap-align:start}
+.dl-n{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 0;font-size:13px;color:var(--mute)}
+.dl-n button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.dl-t{padding:16px 20px 22px}
+.dl-t h3{font-size:26px;margin:0 0 8px;padding-right:44px}
+.dl-t .cp{display:flex;align-items:center;gap:6px;color:var(--mute)}
+.dl-t .cp svg{width:18px;height:18px}
+.sp{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.sp li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+@media(max-width:600px){.grid-l{grid-template-columns:minmax(0,1fr);gap:10px}.lc{display:grid;grid-template-columns:110px minmax(0,1fr)}.lc .ft{aspect-ratio:auto;height:100%;min-height:120px}.lc .ft.vazio{border-bottom:0;border-right:1.5px dashed var(--sand);padding:8px}.lc .ft.vazio svg{width:30px;height:30px}.lc .tx{padding:12px 14px}.lc h3{font-size:18px}.lc a{margin-top:6px}}
+.lc .tx{padding:14px 16px 18px}
+.lc h3{font-size:20px;margin-bottom:6px}
+.lc p{margin:0;color:var(--mute);font-size:15px;display:flex;align-items:center;gap:6px}
+.lc p svg{width:18px;height:18px;flex:none}
+.lc a{display:inline-block;margin-top:4px;font-weight:700;font-size:15px;color:var(--ink);text-decoration-color:var(--sand);text-underline-offset:4px;padding:6px 0}
+.nota{margin-top:18px;font-size:14px;color:var(--mute)}
+
+/* ROTEIROS */
+.rot{background:var(--sand2);color:var(--navy)}
+:root[data-theme=dark] .rot{background:#132b4f;color:#eef2f7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rot{background:#132b4f;color:#eef2f7}}
+.rot .lead{color:inherit;opacity:.8}
+.grid-r{display:grid;gap:18px;margin-top:26px}
+@media(min-width:820px){.grid-r{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc{background:var(--bg);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(12,31,58,.12)}
+.rc .top{position:relative;height:170px;background:var(--navy)}
+.rc .top img{width:100%;height:100%;object-fit:cover}
+.rc .top h3{position:absolute;left:18px;bottom:14px;color:#fff;font-size:30px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.rc .top .dur{position:absolute;right:14px;top:14px;background:var(--sand);color:var(--navy);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.rc .bd{padding:18px 20px 22px}
+.rc h4{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:700}
+.rc ul{list-style:none;margin:0 0 16px;padding:0}
+.rc li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.rc li:last-child{border:0}
+.rc li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sand);flex:none}
+.rnote{margin:22px 0 0;font-size:15px;opacity:.85;max-width:70ch}
+.gal{padding-bottom:0}
+.gal-h{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.gal-b{display:flex;gap:8px;margin-bottom:14px}
+.gal-b button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.gal-s{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.gal-s img{flex:none;width:min(72vw,300px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;scroll-snap-align:start}
+.close-w{display:grid;gap:20px;align-items:center}
+.chu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chu figure{margin:0}
+.chu img{border-radius:12px;aspect-ratio:3/4;width:100%;object-fit:cover}
+.chu figcaption{font-size:14px;color:#c3cede;margin-top:6px;text-align:center}
+@media(min-width:820px){.close-w{grid-template-columns:1fr 1fr}}
+.jet{margin-top:28px;display:grid;background:var(--navy);color:#fff;border-radius:20px;overflow:hidden}
+.jet-f{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.jet-f img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.jet-m{grid-column:1/-1;margin:0;position:relative}
+.jet-f .jet-m img{aspect-ratio:auto;height:auto}
+.jet-m figcaption{position:absolute;left:10px;bottom:10px;background:rgba(12,31,58,.85);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+.jet>div{padding:22px 20px 26px;align-self:center}
+.jet h3{font-size:clamp(26px,5vw,34px);margin-bottom:8px}
+.jet p{color:#c3cede}
+@media(min-width:820px){.jet{grid-template-columns:1.3fr 1fr}}
+.fam{padding-bottom:0}
+.grid-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.fc{margin:0;border-radius:18px;overflow:hidden;background:var(--navy);color:#fff}
+.fc img,.fc .ft{width:100%;aspect-ratio:3/4;object-fit:cover}
+.fc .ft.vazio{display:grid;place-items:center;text-align:center;padding:12px;font-size:14px;font-weight:700;color:var(--sand);background:repeating-linear-gradient(135deg,#0c1f3a 0 14px,#11284a 14px 28px)}
+.fc .ft.vazio svg{width:40px;height:40px;margin:0 auto 6px}
+.fc figcaption{padding:12px 14px 14px}
+.fc b{display:block;font-family:Fraunces,serif;font-size:19px;line-height:1.15}
+.fc small{color:#c3cede;font-size:14px}
+@media(min-width:820px){.grid-f{max-width:720px}}
+.top.vazio{background:repeating-linear-gradient(135deg,#0c1f3a 0 14px,#11284a 14px 28px)}
+
+/* INFO */
+.info-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(min-width:820px){.info-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.inf{border:1px solid var(--line);border-radius:16px;padding:18px 16px;background:var(--card)}
+.inf svg{width:30px;height:30px;color:var(--sand)}
+.inf b{display:block;font-family:Fraunces,serif;font-size:clamp(22px,5vw,28px);line-height:1.1;margin:8px 0 4px;white-space:nowrap}
+.inf small{color:var(--mute);font-size:14px;line-height:1.35;display:block}
+.cta-f{margin-top:34px;text-align:center}
+.cta-f p{color:var(--mute)}
+
+/* RODAPÉ */
+footer{background:var(--navy);color:#c3cede;text-align:center;padding:44px 20px 40px;font-size:15px}
+footer .brand{justify-content:center;color:#fff;font-size:18px}
+footer a{color:#fff;text-decoration-color:var(--sand);text-underline-offset:4px}
+footer p{margin:6px 0}
+
+/* WHATSAPP FLUTUANTE */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:10px;background:#25D366;color:#06331a;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:0 20px 0 16px;min-height:56px;box-shadow:0 8px 26px rgba(0,0,0,.28)}
+.fab svg{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <img src="fotos/proa-arraial.jpg" alt="Cliente na proa da lancha com o mar azul de Arraial do Cabo ao fundo" fetchpriority="high">
+  <div class="in wrap">
+    <img class="logo" src="fotos/logo.png" alt="Maré Alta Lanchas" width="120" height="120">
+    <h1>Seu dia de mar, <span>do seu jeito.</span></h1>
+    <p class="tag">Lanchas e jet skis em Cabo Frio e Arraial do Cabo. Água cristalina, churrasco a bordo e liberdade para curtir.</p>
+    <a class="btn btn-wa js-wa" data-msg="Olá! Vim pelo Instagram e quero fazer uma cotação de passeio de lancha." href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Faça sua cotação agora</a>
+    <div class="chips"><span>Cabo Frio</span><span>Arraial do Cabo</span><span>10h às 17h</span></div>
+  </div>
+</header>
+
+<main>
+<!-- 2. SOBRE NÓS -->
+<section class="band sobre" id="sobre">
+  <div class="wrap">
+    <div>
+      <h2>Quem leva você para o mar</h2>
+      <p class="lead">Há mais de 3 anos a Maré Alta Lanchas organiza passeios em Cabo Frio e Arraial do Cabo. Do casal ao grupo grande, a gente encontra a lancha certa e cuida de tudo para o seu dia ser leve, seguro e inesquecível.</p>
+      <div class="nums">
+        <div><b>3+</b><small>anos de mercado</small></div>
+        <div><b>20+</b><small>lanchas no catálogo</small></div>
+        <div><b>15</b><small>jet skis disponíveis</small></div>
+      </div>
+    </div>
+    <figure><img src="fotos/equipe-logo.jpg" alt="Equipe Maré Alta Lanchas com camisa e bolsa da marca a bordo" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- GALERIA: UM DIA A BORDO -->
+<section class="band gal" id="galeria" aria-label="Fotos dos passeios">
+  <div class="wrap">
+    <div class="gal-h"><h2>Um dia a bordo</h2>
+      <div class="gal-b"><button type="button" data-d="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-d="1" aria-label="Próxima foto">&#8594;</button></div></div>
+    <div class="gal-s" id="gal" tabindex="0">
+      <img src="fotos/bolsa-a-bordo.jpg" alt="Cliente relaxando no solário da lancha" loading="lazy">
+      <img src="fotos/amigas-proa.jpg" alt="Amigas fazendo selfie na proa da lancha" loading="lazy">
+      <img src="fotos/kit-logo.jpg" alt="Bolsa Maré Alta Lanchas com kit de praia a bordo" loading="lazy">
+      <img src="fotos/boia-ilha.jpg" alt="Cliente na boia flutuante perto da ilha" loading="lazy">
+      <img src="fotos/ilha-proa.jpg" alt="Lancha ancorada em frente à ilha" loading="lazy">
+      <img src="fotos/casal.jpg" alt="Casal aproveitando o passeio a bordo" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- QUEM JÁ NAVEGOU COM A GENTE -->
+<section class="band fam" id="clientes">
+  <div class="wrap">
+    <h2>Quem já navegou com a gente</h2>
+    <p class="lead">Atletas que escolheram a Maré Alta Lanchas para curtir o mar da Região dos Lagos.</p>
+    <div class="grid-f" id="famosos-lista"></div>
+  </div>
+</section>
+
+<!-- 3. O QUE ESTÁ INCLUSO -->
+<section class="band incl" id="incluso">
+  <div class="wrap">
+    <h2>Tudo pronto a bordo</h2>
+    <p class="lead">Em todas as lanchas, sem custo extra:</p>
+    <div class="grid-i" id="incluso-lista"></div>
+    <div class="close-w">
+      <p class="close">Você leva só o que vai consumir. O resto é com a gente.</p>
+      <div class="chu">
+        <figure><img src="fotos/kit-churrasco.jpg" alt="Carnes e queijo coalho na mesa da lancha" loading="lazy"><figcaption>Você traz</figcaption></figure>
+        <figure><img src="fotos/churrasco-pronto.jpg" alt="Churrasco pronto na tábua com o mar ao fundo" loading="lazy"><figcaption>O marinheiro assa</figcaption></figure>
+        <figure><img src="fotos/churrasco.jpg" alt="Tábua de churrasco servida a bordo" loading="lazy"><figcaption>Você aproveita</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. LANCHAS -->
+<section class="band" id="lanchas">
+  <div class="wrap">
+    <h2>Nossas lanchas</h2>
+    <p class="lead">Tamanhos diferentes para grupos diferentes. Conta pra gente quantas pessoas vão e indicamos a ideal.</p>
+    <div class="grid-l" id="lanchas-lista"></div>
+    <p class="nota">Quer ver mais opções? O catálogo completo tem mais de 20 lanchas. Peça pelo WhatsApp.</p>
+    <article class="jet">
+      <div class="jet-f"><figure class="jet-m"><img src="fotos/jetski-matheus.jpg" alt="Matheus Gonçalves pilotando um jet ski da Maré Alta Lanchas" loading="lazy"><figcaption>Matheus Gonçalves em um dos nossos jets</figcaption></figure><img src="fotos/jetski.jpg" alt="Cliente pilotando jet ski em Arraial do Cabo" loading="lazy"><img src="fotos/jetski-casal.jpg" alt="Casal passeando de jet ski perto do costão" loading="lazy"></div>
+      <div><h3>Jet ski também</h3><p>São 15 jet skis para dar mais adrenalina ao passeio ou alugar à parte.</p>
+      <a class="btn btn-wa js-wa" data-msg="Olá! Quero saber sobre aluguel de jet ski." href="#" target="_blank" rel="noopener" style="min-height:48px;font-size:16px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Cotar jet ski</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- 5. ROTEIROS -->
+<section class="band rot" id="roteiros">
+  <div class="wrap">
+    <h2>Escolha seu destino</h2>
+    <p class="lead">Dois cenários, o mesmo dia perfeito.</p>
+    <div class="grid-r" id="roteiros-lista"></div>
+    <p class="rnote"><b>Paradas com tempo à sua escolha:</b> Ilha do Japonês e Ilha dos Papagaios, para mergulho, fotos e churrasco.<br>O roteiro pode ser ajustado de acordo com as condições climáticas do dia do passeio.</p>
+  </div>
+</section>
+
+<!-- 6. INFORMAÇÕES DO PASSEIO -->
+<section class="band" id="info">
+  <div class="wrap">
+    <h2>O passeio em resumo</h2>
+    <div class="info-g">
+      <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>10h às 17h</b><small>Horário de saída e retorno</small></div>
+      <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></svg><b>7 horas</b><small>De mar, sol e churrasco</small></div>
+      <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><b>Todo grupo</b><small>Lanchas para grupos pequenos e grandes</small></div>
+      <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-boat"/></svg><b>Lancha e jet</b><small>Mais de 20 lanchas e 15 jet skis</small></div>
+    </div>
+    <div class="cta-f">
+      <p>Vagas por data. Garanta o seu dia de mar.</p>
+      <a class="btn btn-wa js-wa" data-msg="Olá! Quero saber a disponibilidade de lancha para a minha data." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Faça sua cotação agora</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg" aria-label="Detalhes da lancha"><div class="dl-in"></div></dialog>
+
+<!-- 8. RODAPÉ -->
+<footer>
+  <img class="logo-f" src="fotos/logo.png" alt="Maré Alta Lanchas" width="84" height="84" loading="lazy">
+  <p>Passeios de lancha e jet ski em Cabo Frio e Arraial do Cabo</p>
+  <p>Instagram: <span id="ft-ig"></span></p>
+  <p>WhatsApp: <span id="ft-wa"></span></p>
+</footer>
+
+<!-- 7. WHATSAPP FLUTUANTE -->
+<a class="fab js-wa" data-msg="Olá! Vim pelo Instagram e quero fazer uma cotação de passeio de lancha." href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Falar no WhatsApp</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.5-8.5z"/></symbol>
+  <symbol id="ico-boat" viewBox="0 0 24 24"><path d="M3 15l2.5 4h13L21 15H3zM6 15l1-5h8l3 5M9 10V6h4l1 4" fill="none"/></symbol>
+</svg>
+
+<script>
+{
+/* ============ CONFIG: PREENCHA AQUI ============ */
+const CONFIG = {
+  // [NÚMERO WHATSAPP]: 55 + DDD + número, só dígitos. Ex.: "5522999999999"
+  whatsapp: "5522981710977",
+  // [@ DO INSTAGRAM]: sem o @. Ex.: "marealtalanchas"
+  instagram: "marealtalanchas",
+  // LANCHAS. Campos vazios ("") simplesmente não aparecem.
+  // pessoas: capacidade, ex. "15"
+  // desc: descrição curta da lancha
+  // fotos: lista de fotos (a 1ª é a capa), ex. ["fotos/lanchas/solara-38-1.jpg", "fotos/lanchas/solara-38-2.jpg"]
+  // specs: lista de especificações, ex. ["38 pés", "Banheiro", "Solário"]
+  lanchas: [
+    { nome: "Coral 33", pessoas: "15", desc: "Coral 33 pés para até 15 pessoas, com sofá em U, mesa de madeira, dois solários na proa e plataforma de popa.", fotos: ["fotos/lanchas/coral-33-1.jpg", "fotos/lanchas/coral-33-2.jpg", "fotos/lanchas/coral-33-3.jpg", "fotos/lanchas/coral-33-4.jpg", "fotos/lanchas/coral-33-5.jpg", "fotos/lanchas/coral-33-6.jpg", "fotos/lanchas/coral-33-7.jpg", "fotos/lanchas/coral-33-8.jpg", "fotos/lanchas/coral-33-9.jpg", "fotos/lanchas/coral-33-10.jpg", "fotos/lanchas/coral-33-11.jpg", "fotos/lanchas/coral-33-12.jpg", "fotos/lanchas/coral-33-13.jpg"], specs: ["33 pés", "Sofá em U", "Dois solários"] },
+    { nome: "Top Fisher 32", pessoas: "15", desc: "Top Fisher 32 pés para até 15 pessoas, com T-top, porta-varas, cabine com cama e TV e banheiro.", fotos: ["fotos/lanchas/top-fisher-32-1.jpg", "fotos/lanchas/top-fisher-32-2.jpg", "fotos/lanchas/top-fisher-32-3.jpg", "fotos/lanchas/top-fisher-32-4.jpg", "fotos/lanchas/top-fisher-32-5.jpg", "fotos/lanchas/top-fisher-32-6.jpg", "fotos/lanchas/top-fisher-32-7.jpg", "fotos/lanchas/top-fisher-32-8.jpg", "fotos/lanchas/top-fisher-32-9.jpg", "fotos/lanchas/top-fisher-32-10.jpg", "fotos/lanchas/top-fisher-32-12.jpg", "fotos/lanchas/top-fisher-32-14.jpg", "fotos/lanchas/top-fisher-32-15.jpg", "fotos/lanchas/top-fisher-32-16.jpg", "fotos/lanchas/top-fisher-32-17.jpg", "fotos/lanchas/top-fisher-32-18.jpg", "fotos/lanchas/top-fisher-32-19.jpg", "fotos/lanchas/top-fisher-32-20.jpg"], specs: ["32 pés", "T-top", "Cabine com cama e TV", "Banheiro"] },
+    { nome: "Real 32", pessoas: "", desc: "", fotos: [], specs: [] },
+    { nome: "Real 31 Big Sur", pessoas: "", desc: "", fotos: [], specs: [] },
+    { nome: "NX 28 Bernardos I", pessoas: "", desc: "", fotos: [], specs: [] },
+    { nome: "NX 28 Lioa", pessoas: "12", desc: "NX 28 pés para até 12 pessoas, com toldo rígido e solário na proa.", fotos: ["fotos/lanchas/nx-28-lioa-1.jpg", "fotos/lanchas/nx-28-lioa-2.jpg", "fotos/lanchas/nx-28-lioa-3.jpg", "fotos/lanchas/nx-28-lioa-4.jpg", "fotos/lanchas/nx-28-lioa-5.jpg", "fotos/lanchas/nx-28-lioa-6.jpg", "fotos/lanchas/nx-28-lioa-7.jpg", "fotos/lanchas/nx-28-lioa-8.jpg", "fotos/lanchas/nx-28-lioa-9.jpg", "fotos/lanchas/nx-28-lioa-10.jpg", "fotos/lanchas/nx-28-lioa-11.jpg", "fotos/lanchas/nx-28-lioa-12.jpg", "fotos/lanchas/nx-28-lioa-13.jpg"], specs: ["28 pés", "Toldo rígido", "Wet bar com churrasqueira", "Banheiro"] },
+    { nome: "Ventura 29 Parabellum", pessoas: "12", desc: "Ventura 29 pés para até 12 pessoas, com cabine com cama, banheiro e solário na proa e na popa.", fotos: ["fotos/lanchas/ventura-29-parabellum-1.jpg", "fotos/lanchas/ventura-29-parabellum-2.jpg", "fotos/lanchas/ventura-29-parabellum-3.jpg", "fotos/lanchas/ventura-29-parabellum-4.jpg", "fotos/lanchas/ventura-29-parabellum-5.jpg", "fotos/lanchas/ventura-29-parabellum-6.jpg", "fotos/lanchas/ventura-29-parabellum-7.jpg"], specs: ["29 pés", "Cabine com cama", "Banheiro"] },
+    { nome: "Mares 28 Fehuka", pessoas: "", desc: "", fotos: [], specs: [] },
+    { nome: "Coral 26 F Oliveira", pessoas: "12", desc: "Coral 26 pés para até 12 pessoas, com toldo, sofá em U, solário na proa e banheiro.", fotos: ["fotos/lanchas/coral-26-f-oliveira-1.jpg", "fotos/lanchas/coral-26-f-oliveira-2.jpg", "fotos/lanchas/coral-26-f-oliveira-3.jpg", "fotos/lanchas/coral-26-f-oliveira-4.jpg", "fotos/lanchas/coral-26-f-oliveira-5.jpg", "fotos/lanchas/coral-26-f-oliveira-6.jpg", "fotos/lanchas/coral-26-f-oliveira-7.jpg", "fotos/lanchas/coral-26-f-oliveira-8.jpg", "fotos/lanchas/coral-26-f-oliveira-9.jpg", "fotos/lanchas/coral-26-f-oliveira-10.jpg"], specs: ["26 pés", "Sofá em U", "Banheiro"] },
+    { nome: "Triton 28", pessoas: "", desc: "", fotos: [], specs: [] },
+    { nome: "Focker 255 Hat Trick", pessoas: "10", desc: "Focker 255 para até 10 pessoas, com toldo, proa com estofados e cockpit amplo.", fotos: ["fotos/lanchas/focker-255-hat-trick-1.jpg", "fotos/lanchas/focker-255-hat-trick-2.jpg", "fotos/lanchas/focker-255-hat-trick-3.jpg", "fotos/lanchas/focker-255-hat-trick-4.jpg", "fotos/lanchas/focker-255-hat-trick-5.jpg", "fotos/lanchas/focker-255-hat-trick-6.jpg", "fotos/lanchas/focker-255-hat-trick-7.jpg", "fotos/lanchas/focker-255-hat-trick-8.jpg", "fotos/lanchas/focker-255-hat-trick-9.jpg"], specs: ["25 pés"] },
+    { nome: "Focker 24 Serena", pessoas: "10", desc: "Focker 240 para até 10 pessoas, com toldo, deck em teca sintética e solário na popa.", fotos: ["fotos/lanchas/focker-24-serena-1.jpg", "fotos/lanchas/focker-24-serena-2.jpg", "fotos/lanchas/focker-24-serena-3.jpg", "fotos/lanchas/focker-24-serena-4.jpg", "fotos/lanchas/focker-24-serena-5.jpg"], specs: ["24 pés"] },
+    { nome: "Coral 23 eMeGe", pessoas: "10", desc: "Coral 23 pés para até 10 pessoas, com toldo, mesa de madeira, solário na proa e cockpit amplo.", fotos: ["fotos/lanchas/coral-26-1.jpg", "fotos/lanchas/coral-26-2.jpg", "fotos/lanchas/coral-26-3.jpg", "fotos/lanchas/coral-26-4.jpg", "fotos/lanchas/coral-26-5.jpg", "fotos/lanchas/coral-26-6.jpg", "fotos/lanchas/coral-26-7.jpg", "fotos/lanchas/coral-26-8.jpg", "fotos/lanchas/coral-26-9.jpg", "fotos/lanchas/coral-26-10.jpg"], specs: ["23 pés", "Solário na proa"] },
+    { nome: "FS 23", pessoas: "10", desc: "FS 23 pés para até 10 pessoas, com toldo, banheiro e cockpit com sofá de popa.", fotos: ["fotos/lanchas/fs-23-1.jpg", "fotos/lanchas/fs-23-2.jpg", "fotos/lanchas/fs-23-3.jpg", "fotos/lanchas/fs-23-4.jpg", "fotos/lanchas/fs-23-5.jpg", "fotos/lanchas/fs-23-6.jpg", "fotos/lanchas/fs-23-7.jpg", "fotos/lanchas/fs-23-8.jpg", "fotos/lanchas/fs-23-9.jpg", "fotos/lanchas/fs-23-10.jpg"], specs: ["23 pés", "Banheiro"] },
+    { nome: "Force One", pessoas: "12", desc: "", fotos: [], specs: [] },
+    { nome: "LP", pessoas: "12", desc: "Lancha LP para até 12 pessoas, com toldo, estofados em couro caramelo, deck em teca, cabine com cama e banheiro.", fotos: ["fotos/lanchas/lp-1.jpg", "fotos/lanchas/lp-2.jpg", "fotos/lanchas/lp-3.jpg", "fotos/lanchas/lp-4.jpg", "fotos/lanchas/lp-5.jpg", "fotos/lanchas/lp-6.jpg", "fotos/lanchas/lp-7.jpg"], specs: ["Cabine com cama", "Banheiro"] },
+    { nome: "Carenzo", pessoas: "15", desc: "", fotos: [], specs: [] },
+    { nome: "Vegas", pessoas: "15", desc: "Lancha para até 15 pessoas, com toldo, estofados em couro caramelo, deck em teca, solário na popa, cabine com cama e banheiro.", fotos: ["fotos/lanchas/vegas-1.jpg", "fotos/lanchas/vegas-2.jpg", "fotos/lanchas/vegas-3.jpg", "fotos/lanchas/vegas-4.jpg", "fotos/lanchas/vegas-5.jpg", "fotos/lanchas/vegas-6.jpg", "fotos/lanchas/vegas-8.jpg"], specs: ["Cabine com cama", "Banheiro"] },
+    { nome: "Amar Mar", pessoas: "13", desc: "Lancha de 38 pés para até 13 pessoas, com toldo, solário na popa, deck em teca, sala com sofá, cabine com cama e banheiro com chuveiro.", fotos: ["fotos/lanchas/amar-mar-1.jpg", "fotos/lanchas/amar-mar-2.jpg", "fotos/lanchas/amar-mar-3.jpg", "fotos/lanchas/amar-mar-4.jpg", "fotos/lanchas/amar-mar-5.jpg", "fotos/lanchas/amar-mar-6.jpg"], specs: ["38 pés", "Cabine com cama", "Banheiro com chuveiro"] },
+    { nome: "Mares Hunter", pessoas: "24", desc: "Lancha de 50 pés para até 24 pessoas, com flybridge, amplo deck de popa com sofá, churrasqueira, solário na proa, cabines com camas e banheiro.", fotos: ["fotos/lanchas/mares-hunter-1.jpg", "fotos/lanchas/mares-hunter-2.jpg", "fotos/lanchas/mares-hunter-3.jpg", "fotos/lanchas/mares-hunter-4.jpg", "fotos/lanchas/mares-hunter-5.jpg", "fotos/lanchas/mares-hunter-6.jpg", "fotos/lanchas/mares-hunter-7.jpg", "fotos/lanchas/mares-hunter-8.jpg", "fotos/lanchas/mares-hunter-9.jpg"], specs: ["50 pés", "Flybridge", "Churrasqueira", "Cabines com camas"] }
+  ],
+  // QUEM JÁ NAVEGOU: foto = caminho da imagem (vazio = placeholder)
+  famosos: [
+    { nome: "Matheus Gonçalves", desc: "Ex-jogador do Flamengo", foto: "fotos/matheus-goncalves.jpg" },
+    { nome: "Gabriel Pereira", desc: "Jogador do Vasco", foto: "fotos/gabriel-pereira.jpg" }
+  ],
+  // ROTEIRO ARRAIAL DO CABO: pontos na ordem do passeio
+  arraial: {
+    pontos: ["Ilha do Farol", "Gruta Azul", "Praia do Pontal", "Praia do Forno", "Canal do Itajuru", "Ilha do Japonês", "Praia do Forte", "Ilha dos Papagaios"],
+    paradas: ["Ilha do Japonês", "Ilha dos Papagaios"]
+  }
+};
+/* =============================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ph = t => `<span class="ph">${t}</span>`;
+const num = CONFIG.whatsapp.replace(/\D/g, "");
+
+/* WhatsApp: todos os botões */
+for (const a of document.querySelectorAll(".js-wa")) {
+  const msg = encodeURIComponent(a.dataset.msg || "Olá!");
+  a.href = num ? `https://wa.me/${num}?text=${msg}` : "#";
+  if (!num) a.title = "Preencha o número do WhatsApp no CONFIG";
+}
+const fmtTel = n => n.length >= 12 ? `+${n.slice(0,2)} (${n.slice(2,4)}) ${n.slice(4,-4)}-${n.slice(-4)}` : n;
+document.getElementById("ft-wa").innerHTML = num ? `<a href="https://wa.me/${num}" target="_blank" rel="noopener">${esc(fmtTel(num))}</a>` : ph("[NÚMERO WHATSAPP]");
+const ig = CONFIG.instagram.replace(/^@/, "").trim();
+document.getElementById("ft-ig").innerHTML = ig ? `<a href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">@${esc(ig)}</a>` : ph("[@ DO INSTAGRAM]");
+
+/* Galeria */
+const gal = document.getElementById("gal");
+const mover = d => gal.scrollBy({ left: d * (gal.firstElementChild.offsetWidth + 12), behavior: "smooth" });
+for (const b of document.querySelectorAll(".gal-b button")) b.addEventListener("click", () => mover(+b.dataset.d));
+gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") mover(1); if (e.key === "ArrowLeft") mover(-1); });
+
+/* Itens inclusos */
+const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const incluso = [
+  [I('<path d="M4 10h16a8 8 0 0 1-16 0zM8 18l-2 4M16 18l2 4M8 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2M16 6c0-1 1-1 1-2"/>'), "Churrasco feito pelo marinheiro", "Você só curte, ele assa"],
+  [I('<path d="M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM3 6h18v3H3zM9 13h6"/>'), "Cooler com gelo", "Bebida gelada o dia todo"],
+  [I('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'), "Som da sua preferência", "A playlist é do grupo"],
+  [I('<path d="M8 3h8l3 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7zM12 3v18M5 11h14"/>'), "Coletes salva-vidas", "Para todos a bordo"],
+  [I('<path d="M5 9h14l-2 6H7zM9 15l-2 6M15 15l2 6M12 15v6M8 5h8"/>'), "Churrasqueira completa", "Pronta para usar"],
+  [I('<path d="M6 20c0-3 2-4 2-7s-2-4-2-7M12 20c0-3 2-4 2-7s-2-4-2-7M18 20c0-3 2-4 2-7"/>'), "Carvão", "Já vai na lancha"],
+  [I('<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 8h3"/>'), "Faca e garfo", "Para servir o churrasco"],
+  [I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>'), "7 horas de passeio", "Das 10h às 17h"]
+];
+document.getElementById("incluso-lista").innerHTML = incluso.map(([ic, t, s]) => `<div class="it">${ic}<b>${t}</b><small>${s}</small></div>`).join("");
+
+/* Lanchas */
+const icoCam = I('<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/>');
+const icoPpl = I('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11a3 3 0 1 0 0-6"/>');
+const waLancha = n => num ? `https://wa.me/${num}?text=${encodeURIComponent(`Olá! Quero uma cotação da lancha ${n}.`)}` : "#";
+document.getElementById("lanchas-lista").innerHTML = CONFIG.lanchas.map((l, i) => {
+  const fs = l.fotos || [];
+  const foto = fs.length
+    ? `<div class="ft"><img src="${esc(fs[0])}" alt="Lancha ${esc(l.nome)}" loading="lazy">${fs.length > 1 ? `<span class="nf">${fs.length} fotos</span>` : ""}</div>`
+    : `<div class="ft vazio"><div>${icoCam}<small>Fotos em breve</small></div></div>`;
+  const cap = l.pessoas ? `<p>${icoPpl}Até ${esc(l.pessoas)} pessoas</p>` : "";
+  const mais = (fs.length || l.desc) ? `<button type="button" class="ver" data-i="${i}">Ver fotos e detalhes</button>` : "";
+  return `<article class="lc">${foto}<div class="tx"><h3>${esc(l.nome)}</h3>${cap}${mais}<a href="${waLancha(l.nome)}" target="_blank" rel="noopener">Quero essa lancha</a></div></article>`;
+}).join("");
+
+/* Detalhe da lancha (galeria) */
+const dlg = document.getElementById("dlg");
+const abrir = i => {
+  const l = CONFIG.lanchas[i], fs = l.fotos || [];
+  dlg.querySelector(".dl-in").innerHTML = `
+    <button type="button" class="x" aria-label="Fechar">&times;</button>
+    ${fs.length ? `<div class="dl-s">${fs.map((f, k) => `<img src="${esc(f)}" alt="${esc(l.nome)}, foto ${k + 1}"${k > 1 ? ' loading="lazy"' : ""}>`).join("")}</div>
+    ${fs.length > 1 ? `<div class="dl-n"><button type="button" data-d="-1" aria-label="Foto anterior">&#8592;</button><span>Deslize para ver ${fs.length} fotos</span><button type="button" data-d="1" aria-label="Próxima foto">&#8594;</button></div>` : ""}` : ""}
+    <div class="dl-t"><h3>${esc(l.nome)}</h3>
+    ${l.pessoas ? `<p class="cp">${icoPpl}Até ${esc(l.pessoas)} pessoas</p>` : ""}
+    ${l.desc ? `<p>${esc(l.desc)}</p>` : ""}
+    ${(l.specs || []).length ? `<ul class="sp">${l.specs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    <a class="btn btn-wa" style="width:100%;margin-top:14px;min-height:50px;font-size:16px" href="${waLancha(l.nome)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Quero essa lancha</a></div>`;
+  dlg.showModal();
+};
+document.getElementById("lanchas-lista").addEventListener("click", e => {
+  const b = e.target.closest(".ver") || (e.target.closest(".lc .ft") && e.target.closest(".lc").querySelector(".ver"));
+  if (b) abrir(+b.dataset.i);
+});
+dlg.addEventListener("click", e => {
+  if (e.target === dlg || e.target.closest(".x")) return dlg.close();
+  const n = e.target.closest(".dl-n button");
+  if (n) { const sc = dlg.querySelector(".dl-s"); sc.scrollBy({ left: +n.dataset.d * sc.clientWidth, behavior: "smooth" }); }
+});
+
+/* Quem já navegou */
+document.getElementById("famosos-lista").innerHTML = CONFIG.famosos.map(f => `<figure class="fc">${f.foto
+  ? `<img src="${esc(f.foto)}" alt="${esc(f.nome)}, cliente da Maré Alta Lanchas" loading="lazy">`
+  : `<div class="ft vazio"><div>${I('<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/>')}[FOTO COM ${esc(f.nome.toUpperCase())}]</div></div>`}
+  <figcaption><b>${esc(f.nome)}</b><small>${esc(f.desc)}</small></figcaption></figure>`).join("");
+
+/* Roteiros */
+const lista = (arr, falta) => arr.length ? arr.map(p => `<li>${esc(p)}</li>`).join("") : `<li>${ph(falta)}</li>`;
+const roteiros = [
+  { nome: "Cabo Frio", img: "fotos/ilha-proa.jpg",
+    pontos: ["Ilha do Japonês", "Praia do Forte", "Ilha dos Papagaios"],
+    destaques: ["Forte de São Mateus", "Grutas da Ilha dos Papagaios", "Mirante do Forte"] },
+  { nome: "Arraial do Cabo", img: "fotos/mar-arraial.jpg",
+    pontos: CONFIG.arraial.pontos, tituloPontos: "Roteiro do passeio",
+    destaques: CONFIG.arraial.paradas, tituloDestaques: "Paradas para mergulho, fotos e churrasco" }
+];
+document.getElementById("roteiros-lista").innerHTML = roteiros.map(r => `
+  <article class="rc">
+    <div class="top"><img src="${r.img}" alt="Passeio em ${r.nome}" loading="lazy"><span class="dur">7 horas</span><h3>${r.nome}</h3></div>
+    <div class="bd">
+      <h4>${r.tituloPontos || "Paradas do passeio"}</h4><ul>${lista(r.pontos, "[roteiro Arraial a preencher]")}</ul>
+      <h4>${r.tituloDestaques || "Pontos turísticos e panorâmicos"}</h4><ul>${lista(r.destaques, "[roteiro Arraial a preencher]")}</ul>
+      <a class="btn btn-wa" style="min-height:48px;font-size:16px;width:100%" href="${num ? `https://wa.me/${num}?text=${encodeURIComponent("Olá! Quero fazer o passeio em " + r.nome + ".")}` : "#"}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Quero ir para ${r.nome}</a>
+    </div>
+  </article>`).join("");
+}
+</script>
+</body>
+</html>
