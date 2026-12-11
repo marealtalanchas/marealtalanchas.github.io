@@ -136,6 +136,15 @@ dialog#dlg::backdrop{background:rgba(6,16,32,.75)}
 .dl-t h3{font-size:26px;margin:0 0 8px;padding-right:44px}
 .dl-t .cp{display:flex;align-items:center;gap:6px;color:var(--mute)}
 .dl-t .cp svg{width:18px;height:18px}
+.shr{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.shr-t{font-weight:700;margin:0 0 8px}
+.shr-l{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+#shr-num{width:100%;min-height:46px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.shr-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sb{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.sb svg{width:20px;height:20px}
+.sb-wa{background:var(--navy);color:#fff;border-color:var(--navy)}
+.shr-ok{font-size:14px;color:var(--mute);margin:8px 0 0;overflow-wrap:anywhere}
 .sp{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .sp li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 @media(max-width:600px){.grid-l{grid-template-columns:minmax(0,1fr);gap:10px}.lc{display:grid;grid-template-columns:110px minmax(0,1fr)}.lc .ft{aspect-ratio:auto;height:100%;min-height:120px}.lc .ft.vazio{border-bottom:0;border-right:1.5px dashed var(--sand);padding:8px}.lc .ft.vazio svg{width:30px;height:30px}.lc .tx{padding:12px 14px}.lc h3{font-size:18px}.lc a{margin-top:6px}}
@@ -443,6 +452,10 @@ document.getElementById("incluso-lista").innerHTML = incluso.map(([ic, t, s]) =>
 /* Lanchas */
 const icoCam = I('<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/>');
 const icoPpl = I('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11a3 3 0 1 0 0-6"/>');
+const SITE = "https://marealtalanchas.github.io/";
+const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const linkLancha = l => SITE + "#" + slug(l.nome);
+const msgLancha = l => `Olá! Seguem as fotos e detalhes da lancha ${l.nome}, da Maré Alta Lanchas: ${linkLancha(l)}`;
 const waLancha = n => num ? `https://wa.me/${num}?text=${encodeURIComponent(`Olá! Quero uma cotação da lancha ${n}.`)}` : "#";
 document.getElementById("lanchas-lista").innerHTML = CONFIG.lanchas.map((l, i) => {
   const fs = l.fotos || [];
@@ -451,7 +464,7 @@ document.getElementById("lanchas-lista").innerHTML = CONFIG.lanchas.map((l, i) =
     : `<div class="ft vazio"><div>${icoCam}<small>Fotos em breve</small></div></div>`;
   const cap = l.pessoas ? `<p>${icoPpl}Até ${esc(l.pessoas)} pessoas</p>` : "";
   const mais = (fs.length || l.desc) ? `<button type="button" class="ver" data-i="${i}">Ver fotos e detalhes</button>` : "";
-  return `<article class="lc">${foto}<div class="tx"><h3>${esc(l.nome)}</h3>${cap}${mais}<a href="${waLancha(l.nome)}" target="_blank" rel="noopener">Quero essa lancha</a></div></article>`;
+  return `<article class="lc" id="${slug(l.nome)}">${foto}<div class="tx"><h3>${esc(l.nome)}</h3>${cap}${mais}<a href="${waLancha(l.nome)}" target="_blank" rel="noopener">Quero essa lancha</a></div></article>`;
 }).join("");
 
 /* Detalhe da lancha (galeria) */
@@ -466,13 +479,50 @@ const abrir = i => {
     ${l.pessoas ? `<p class="cp">${icoPpl}Até ${esc(l.pessoas)} pessoas</p>` : ""}
     ${l.desc ? `<p>${esc(l.desc)}</p>` : ""}
     ${(l.specs || []).length ? `<ul class="sp">${l.specs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    <a class="btn btn-wa" style="width:100%;margin-top:14px;min-height:50px;font-size:16px" href="${waLancha(l.nome)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Quero essa lancha</a></div>`;
+    <a class="btn btn-wa" style="width:100%;margin-top:14px;min-height:50px;font-size:16px" href="${waLancha(l.nome)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Quero essa lancha</a>
+    <div class="shr">
+      <p class="shr-t">Enviar esta lancha para alguém</p>
+      <label class="shr-l" for="shr-num">WhatsApp de quem vai receber (opcional)</label>
+      <input id="shr-num" type="tel" inputmode="tel" placeholder="Ex.: 22 99999-9999" autocomplete="off">
+      <div class="shr-b">
+        <a class="sb sb-wa" id="shr-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Enviar no WhatsApp</a>
+        <button type="button" class="sb" id="shr-cp">Copiar link</button>
+        ${navigator.share ? `<button type="button" class="sb" id="shr-sh">Compartilhar</button>` : ""}
+      </div>
+      <p class="shr-ok" id="shr-ok" role="status"></p>
+    </div></div>`;
+  const numIn = dlg.querySelector("#shr-num"), waA = dlg.querySelector("#shr-wa"), ok = dlg.querySelector("#shr-ok");
+  const upd = () => {
+    let d = numIn.value.replace(/\D/g, "");
+    if (d && d.length <= 11) d = "55" + d;
+    waA.href = `https://wa.me/${d}?text=${encodeURIComponent(msgLancha(l))}`;
+  };
+  numIn.addEventListener("input", upd); upd();
+  dlg.querySelector("#shr-cp").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(linkLancha(l)); ok.textContent = "Link copiado: " + linkLancha(l); }
+    catch { ok.textContent = linkLancha(l); }
+  });
+  const sh = dlg.querySelector("#shr-sh");
+  if (sh) sh.addEventListener("click", () => navigator.share({ title: l.nome + " · Maré Alta Lanchas", text: `Fotos e detalhes da lancha ${l.nome}`, url: linkLancha(l) }).catch(() => {}));
+  try { history.replaceState(null, "", "#" + slug(l.nome)); } catch {}
   dlg.showModal();
 };
 document.getElementById("lanchas-lista").addEventListener("click", e => {
   const b = e.target.closest(".ver") || (e.target.closest(".lc .ft") && e.target.closest(".lc").querySelector(".ver"));
   if (b) abrir(+b.dataset.i);
 });
+/* Link direto: #nome-da-lancha abre a galeria */
+const porHash = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const i = CONFIG.lanchas.findIndex(l => slug(l.nome) === h);
+  if (i < 0) return;
+  document.getElementById(h).scrollIntoView({ block: "center" });
+  const l = CONFIG.lanchas[i];
+  if ((l.fotos || []).length || l.desc) { if (dlg.open) dlg.close(); abrir(i); }
+};
+window.addEventListener("hashchange", porHash);
+porHash();
+dlg.addEventListener("close", () => { try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch {} });
 dlg.addEventListener("click", e => {
   if (e.target === dlg || e.target.closest(".x")) return dlg.close();
   const n = e.target.closest(".dl-n button");
