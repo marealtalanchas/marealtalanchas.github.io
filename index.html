@@ -189,6 +189,40 @@ dialog#dlg::backdrop{background:rgba(6,16,32,.75)}
 @media(min-width:820px){.grid-f{max-width:720px}}
 .top.vazio{background:repeating-linear-gradient(135deg,#0c1f3a 0 14px,#11284a 14px 28px)}
 
+/* EVENTOS */
+.grid-e{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:24px}
+.ev{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:18px 16px;background:var(--card)}
+.ev svg{width:34px;height:34px;color:var(--sand);margin-bottom:8px}
+.ev b{font-family:Fraunces,serif;font-size:21px;line-height:1.15}
+.ev p{color:var(--mute);font-size:15px;margin:6px 0 10px;flex:1}
+.ev a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;color:var(--ink);text-decoration-color:var(--sand);text-underline-offset:4px}
+
+/* COTAÇÃO */
+.cot{background:var(--navy);color:#fff}
+.cot .lead{color:#c3cede}
+.fm{display:grid;gap:14px;margin-top:24px;max-width:720px}
+@media(min-width:700px){.fm{grid-template-columns:1fr 1fr}.fm .full{grid-column:1/-1}}
+.fm label{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:#fff}
+.fm label small{font-weight:400;color:#a9b6c9}
+.fm input,.fm select{width:100%;min-height:50px;font:inherit;font-size:16px;padding:0 12px;border:1px solid #2c4c7a;border-radius:12px;background:var(--navy2);color:#fff;color-scheme:dark}
+.fm input:focus-visible,.fm select:focus-visible{outline:3px solid var(--sand);outline-offset:1px}
+.fm .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.fm .chk input{width:22px;min-height:22px;height:22px;accent-color:var(--sand)}
+.fm .btn{width:100%}
+.fm-ok{font-size:15px;color:#c3cede;margin:0}
+
+/* PERGUNTAS FREQUENTES */
+.faq-l{margin-top:22px;max-width:760px}
+.faq-l details{border-bottom:1px solid var(--line)}
+.faq-l summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 0;font-weight:700;font-size:17px;cursor:pointer;list-style:none}
+.faq-l summary::-webkit-details-marker{display:none}
+.faq-l summary::after{content:"+";flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:20px;font-weight:400}
+.faq-l details[open] summary::after{content:"\2212"}
+.faq-l details p{color:var(--mute);margin:0 0 16px;max-width:65ch}
+
+/* VÍDEO NO TOPO */
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
 /* INFO */
 .info-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
 @media(min-width:820px){.info-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -222,14 +256,14 @@ footer p{margin:6px 0}
     <img class="logo" src="fotos/logo.png" alt="Maré Alta Lanchas" width="120" height="120">
     <h1>Seu dia de mar, <span>do seu jeito.</span></h1>
     <p class="tag">Lanchas e jet skis em Cabo Frio e Arraial do Cabo. Água cristalina, churrasco a bordo e liberdade para curtir.</p>
-    <a class="btn btn-wa js-wa" data-msg="Olá! Vim pelo site da Maré Alta e quero fazer uma cotação de passeio de lancha." href="#" target="_blank" rel="noopener">
+    <a class="btn btn-wa js-wa" data-msg="Olá! Vim pelo site da Maré Alta e quero fazer uma cotação de passeio de lancha." data-tpl="1" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Faça sua cotação agora</a>
     <div class="chips"><span>Cabo Frio</span><span>Arraial do Cabo</span><span>10h às 17h ou 11h às 18h</span></div>
   </div>
 </header>
 
 <nav class="atalhos" aria-label="Atalhos da página">
-  <a href="#lanchas">Lanchas</a><a href="#incluso">O que inclui</a><a href="#roteiros">Roteiros</a><a href="#info">Resumo</a><a href="#sobre">Quem somos</a>
+  <a href="#lanchas">Lanchas</a><a href="#cotacao">Cotação</a><a href="#incluso">O que inclui</a><a href="#roteiros">Roteiros</a><a href="#eventos">Eventos</a><a href="#duvidas">Dúvidas</a><a href="#sobre">Quem somos</a>
 </nav>
 
 <main>
@@ -301,7 +335,7 @@ footer p{margin:6px 0}
     <article class="jet">
       <div class="jet-f"><figure class="jet-m"><img src="fotos/jetski-matheus.jpg" alt="Matheus Gonçalves pilotando um jet ski da Maré Alta Lanchas" loading="lazy"><figcaption>Matheus Gonçalves em um dos nossos jet skis</figcaption></figure><img src="fotos/jetski.jpg" alt="Cliente pilotando jet ski em Arraial do Cabo" loading="lazy"><img src="fotos/jetski-casal.jpg" alt="Casal passeando de jet ski perto do costão" loading="lazy"></div>
       <div><h3>Jet ski também</h3><p>São 15 jet skis para dar mais adrenalina ao passeio ou alugar à parte. Sem carteira de motonauta, o jet ski sai com marinheiro.</p>
-      <a class="btn btn-wa js-wa" data-msg="Olá! Quero saber sobre aluguel de jet ski." href="#" target="_blank" rel="noopener" style="min-height:48px;font-size:16px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Cotar jet ski</a></div>
+      <a class="btn btn-wa js-wa" data-msg="Olá! Vim pelo site da Maré Alta e quero saber sobre aluguel de jet ski." data-tpl="1" href="#" target="_blank" rel="noopener" style="min-height:48px;font-size:16px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Cotar jet ski</a></div>
     </article>
   </div>
 </section>
@@ -316,6 +350,15 @@ footer p{margin:6px 0}
   </div>
 </section>
 
+<!-- EVENTOS -->
+<section class="band" id="eventos">
+  <div class="wrap">
+    <h2>Eventos no mar</h2>
+    <p class="lead">Não é só passeio de dia. Conta pra gente a ocasião e indicamos a lancha certa.</p>
+    <div class="grid-e" id="eventos-lista"></div>
+  </div>
+</section>
+
 <!-- 6. INFORMAÇÕES DO PASSEIO -->
 <section class="band" id="info">
   <div class="wrap">
@@ -326,10 +369,34 @@ footer p{margin:6px 0}
       <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><b>Todo grupo</b><small>Lanchas para grupos pequenos e grandes</small></div>
       <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-boat"/></svg><b>Lanchas e jet skis</b><small>Mais de 20 lanchas e 15 jet skis</small></div>
     </div>
-    <div class="cta-f">
-      <p>A disponibilidade muda a cada data. Garanta o seu dia de mar.</p>
-      <a class="btn btn-wa js-wa" data-msg="Olá! Quero saber a disponibilidade de lancha para a minha data." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Faça sua cotação agora</a>
-    </div>
+  </div>
+</section>
+
+<!-- COTAÇÃO -->
+<section class="band cot" id="cotacao">
+  <div class="wrap">
+    <h2>Monte sua cotação</h2>
+    <p class="lead">A disponibilidade muda a cada data. Preencha o que souber e a mensagem chega pronta no nosso WhatsApp.</p>
+    <form class="fm" id="fm" novalidate>
+      <div><label for="fm-data">Data do passeio</label><input id="fm-data" type="date"></div>
+      <div><label for="fm-pes">Número de pessoas</label><input id="fm-pes" type="number" inputmode="numeric" min="1" max="60" placeholder="Ex.: 12"></div>
+      <div><label for="fm-lan">Lancha</label><select id="fm-lan"></select></div>
+      <div><label for="fm-rot">Roteiro</label><select id="fm-rot"><option value="">Ainda não sei</option><option>Cabo Frio</option><option>Arraial do Cabo + Cabo Frio</option></select></div>
+      <div><label for="fm-hor">Horário</label><select id="fm-hor"><option value="">Ainda não sei</option><option>10h às 17h</option><option>11h às 18h (pôr do sol)</option></select></div>
+      <div><label for="fm-oca">Ocasião <small>(opcional)</small></label><select id="fm-oca"></select></div>
+      <div class="full"><label class="chk"><input id="fm-jet" type="checkbox">Também quero jet ski</label></div>
+      <div class="full"><label for="fm-nome">Seu nome <small>(opcional)</small></label><input id="fm-nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></div>
+      <div class="full"><a class="btn btn-wa" id="fm-env" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Enviar cotação no WhatsApp</a></div>
+      <p class="fm-ok full">Você revisa a mensagem no WhatsApp antes de enviar.</p>
+    </form>
+  </div>
+</section>
+
+<!-- PERGUNTAS FREQUENTES -->
+<section class="band" id="duvidas">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq-l" id="faq-lista"></div>
   </div>
 </section>
 </main>
@@ -345,7 +412,7 @@ footer p{margin:6px 0}
 </footer>
 
 <!-- 7. WHATSAPP FLUTUANTE -->
-<a class="fab js-wa" data-msg="Olá! Vim pelo site da Maré Alta e quero fazer uma cotação de passeio de lancha." href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+<a class="fab js-wa" data-msg="Olá! Vim pelo site da Maré Alta e quero falar com vocês." href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Falar no WhatsApp</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -394,6 +461,31 @@ const CONFIG = {
     { nome: "Matheus Gonçalves", desc: "Ex-jogador do Flamengo", foto: "fotos/matheus-goncalves.jpg" },
     { nome: "Gabriel Pereira", desc: "Jogador do Vasco", foto: "fotos/gabriel-pereira.jpg" }
   ],
+  // VÍDEO DO DRONE NO TOPO: caminho do vídeo (ex.: "fotos/drone.mp4"). Vazio = mostra a foto.
+  videoTopo: "",
+  // EVENTOS: nome, texto curto e o ícone (aniversario, despedida, empresa, jantar, pesca)
+  eventos: [
+    { nome: "Aniversário", desc: "Comemore no mar com quem você gosta.", ico: "aniversario", msg: "um aniversário" },
+    { nome: "Despedida de solteiro(a)", desc: "Um dia de mar para fechar essa fase com o grupo todo.", ico: "despedida", msg: "uma despedida de solteiro(a)" },
+    { nome: "Confraternização de empresa", desc: "Leve a equipe para um dia diferente, longe do escritório.", ico: "empresa", msg: "uma confraternização de empresa" },
+    { nome: "Jantar a dois", desc: "Um momento especial no mar, só para vocês dois.", ico: "jantar", msg: "um jantar a dois" },
+    { nome: "Pesca em alto mar", desc: "Para quem gosta de pescar. Temos lancha com porta-varas.", ico: "pesca", msg: "uma pescaria em alto mar" }
+  ],
+  // PERGUNTAS FREQUENTES. Resposta vazia ("") = a pergunta NÃO aparece na página até ser respondida.
+  faq: [
+    { p: "Qual o horário do passeio?", r: "O horário padrão é das 10h às 17h. Também dá para fazer das 11h às 18h, para ver o pôr do sol de dentro do mar." },
+    { p: "O que está incluso?", r: "Em todas as lanchas: churrasco feito pelo marinheiro, churrasqueira completa, carvão, faca e garfo, cooler com gelo, som e coletes salva-vidas para todos a bordo." },
+    { p: "O que eu preciso levar?", r: "Só o que o grupo vai consumir, como as carnes do churrasco e as bebidas. O resto já está a bordo." },
+    { p: "Quantas pessoas cabem na lancha?", r: "{CAPACIDADE}" },
+    { p: "Posso alugar só o jet ski?", r: "Pode. Quem não tem carteira de motonauta aluga o jet ski com marinheiro." },
+    { p: "O roteiro pode mudar?", r: "Sim. O roteiro pode ser ajustado de acordo com as condições climáticas do dia do passeio." },
+    { p: "Como faço a reserva?", r: "Pelo WhatsApp. Mande a data e o número de pessoas, ou use o formulário de cotação acima, e a gente responde com as opções." },
+    { p: "E se chover no dia do passeio?", r: "" },        // [A PREENCHER]
+    { p: "Onde é o embarque?", r: "" },                    // [A PREENCHER]
+    { p: "Pode levar criança?", r: "" },                   // [A PREENCHER]
+    { p: "Precisa pagar sinal para reservar?", r: "" },    // [A PREENCHER]
+    { p: "Quais as formas de pagamento?", r: "" }          // [A PREENCHER]
+  ],
   // ROTEIRO ARRAIAL DO CABO: pontos na ordem do passeio
   arraial: {
     pontos: ["Ilha do Farol", "Gruta Azul", "Praia do Pontal", "Praia do Forno", "Canal do Itajuru", "Ilha do Japonês", "Praia do Forte", "Ilha dos Papagaios"],
@@ -405,10 +497,12 @@ const CONFIG = {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ph = t => `<span class="ph">${t}</span>`;
 const num = CONFIG.whatsapp.replace(/\D/g, "");
+const MOLDE = "\n\nData do passeio: \nNúmero de pessoas: ";
+const wa = t => num ? `https://wa.me/${num}?text=${encodeURIComponent(t)}` : "#";
 
 /* WhatsApp: todos os botões */
 for (const a of document.querySelectorAll(".js-wa")) {
-  const msg = encodeURIComponent(a.dataset.msg || "Olá!");
+  const msg = encodeURIComponent((a.dataset.msg || "Olá!") + (a.dataset.tpl ? MOLDE : ""));
   a.href = num ? `https://wa.me/${num}?text=${msg}` : "#";
   if (!num) a.title = "Preencha o número do WhatsApp no CONFIG";
 }
@@ -443,7 +537,7 @@ const SITE = "https://marealtalanchas.github.io/";
 const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const linkLancha = l => SITE + "lancha/" + slug(l.nome) + "/"; /* página com prévia própria (gerada por gerar-paginas-lanchas.js) que abre #nome */
 const msgLancha = l => `Olá! Seguem as fotos e detalhes da lancha ${l.nome}, da Maré Alta Lanchas: ${linkLancha(l)}`;
-const waLancha = n => num ? `https://wa.me/${num}?text=${encodeURIComponent(`Olá! Quero uma cotação da lancha ${n}.`)}` : "#";
+const waLancha = n => { const l = CONFIG.lanchas.find(x => x.nome === n) || {}; return wa(`Olá! Vim pelo site da Maré Alta e quero uma cotação da lancha ${n}${l.pessoas ? ` (até ${l.pessoas} pessoas)` : ""}.` + MOLDE); };
 document.getElementById("lanchas-lista").innerHTML = CONFIG.lanchas.map((l, i) => {
   const fs = l.fotos || [];
   const foto = fs.length
@@ -538,9 +632,58 @@ document.getElementById("roteiros-lista").innerHTML = roteiros.map(r => `
     <div class="bd">
       <h4>${r.tituloPontos || "Paradas do passeio"}</h4><ul>${lista(r.pontos, "[roteiro Arraial a preencher]")}</ul>
       <h4>${r.tituloDestaques || "Pontos turísticos e panorâmicos"}</h4><ul>${lista(r.destaques, "[roteiro Arraial a preencher]")}</ul>
-      <a class="btn btn-wa" style="min-height:48px;font-size:16px;width:100%" href="${num ? `https://wa.me/${num}?text=${encodeURIComponent("Olá! Quero fazer o passeio em " + r.nome + ".")}` : "#"}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Quero ir para ${r.nome}</a>
+      <a class="btn btn-wa" style="min-height:48px;font-size:16px;width:100%" href="${wa(`Olá! Vim pelo site da Maré Alta e quero fazer o passeio ${r.nome}.` + MOLDE)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Quero ir para ${r.nome}</a>
     </div>
   </article>`).join("");
+
+/* Eventos */
+const icoEv = {
+  aniversario: '<path d="M4 21h16M5 21v-7h14v7M5 17c2 1.5 4-1.5 7 0s5-1.5 7 0M12 14v-3M12 8c-1 0-1.5-1-1-2l1-2 1 2c.5 1 0 2-1 2z"/>',
+  despedida: '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v6M8 21h8"/>',
+  empresa: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/>',
+  jantar: '<path d="M8 3v7a2 2 0 0 1-4 0V3M6 10v11M16 21V3c2 1 4 4 4 8h-4"/>',
+  pesca: '<path d="M5 3v12a4 4 0 0 0 8 0v-1M5 3l12 6M13 14l-2-2"/>'
+};
+document.getElementById("eventos-lista").innerHTML = (CONFIG.eventos || []).map(e => `<div class="ev">${I(icoEv[e.ico] || "")}<b>${esc(e.nome)}</b><p>${esc(e.desc)}</p><a href="${wa(`Olá! Vim pelo site da Maré Alta e quero organizar ${e.msg} no mar.` + MOLDE)}" target="_blank" rel="noopener">Quero organizar</a></div>`).join("");
+
+/* Perguntas frequentes (só as que têm resposta) */
+const caps = CONFIG.lanchas.map(l => +l.pessoas).filter(Boolean);
+const capTxt = caps.length ? `Temos lanchas para grupos de ${Math.min(...caps)} até ${Math.max(...caps)} pessoas. Conta quantas pessoas vão e indicamos a ideal.` : "";
+document.getElementById("faq-lista").innerHTML = (CONFIG.faq || []).map(f => ({ p: f.p, r: f.r === "{CAPACIDADE}" ? capTxt : f.r })).filter(f => f.r).map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join("");
+
+/* Vídeo do drone no topo (se houver) */
+if (CONFIG.videoTopo && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) {
+  const v = document.createElement("video");
+  Object.assign(v, { src: CONFIG.videoTopo, muted: true, loop: true, autoplay: true, playsInline: true, poster: "fotos/proa-arraial.jpg" });
+  v.setAttribute("aria-hidden", "true");
+  v.addEventListener("error", () => v.remove());
+  document.querySelector(".hero picture").after(v);
+}
+
+/* Mini formulário de cotação */
+const $ = id => document.getElementById(id);
+const hoje = new Date(); $("fm-data").min = new Date(hoje - hoje.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+$("fm-lan").innerHTML = `<option value="">Quero uma indicação</option>` + CONFIG.lanchas.map(l => `<option value="${esc(l.nome)}">${esc(l.nome)}${l.pessoas ? ` · até ${esc(l.pessoas)} pessoas` : ""}</option>`).join("");
+$("fm-oca").innerHTML = `<option value="">Passeio</option>` + (CONFIG.eventos || []).map(e => `<option>${esc(e.nome)}</option>`).join("");
+const fmUpd = () => {
+  const d = $("fm-data").value, pes = $("fm-pes").value.trim();
+  const linhas = [
+    "Olá! Vim pelo site da Maré Alta e quero uma cotação:",
+    "",
+    `• Data: ${d ? d.split("-").reverse().join("/") : "a definir"}`,
+    `• Pessoas: ${pes || "a definir"}`,
+    `• Lancha: ${$("fm-lan").value || "quero uma indicação"}`,
+    `• Roteiro: ${$("fm-rot").value || "ainda não sei"}`,
+    `• Horário: ${$("fm-hor").value || "ainda não sei"}`,
+    $("fm-oca").value ? `• Ocasião: ${$("fm-oca").value}` : "",
+    $("fm-jet").checked ? "• Também quero jet ski" : "",
+    $("fm-nome").value.trim() ? `\nMeu nome é ${$("fm-nome").value.trim()}.` : ""
+  ].filter((x, i) => x || i === 1);
+  $("fm-env").href = wa(linhas.join("\n"));
+};
+for (const el of $("fm").querySelectorAll("input,select")) { el.addEventListener("input", fmUpd); el.addEventListener("change", fmUpd); }
+$("fm").addEventListener("submit", e => { e.preventDefault(); $("fm-env").click(); });
+fmUpd();
 
 /* Botão flutuante some quando outro botão de WhatsApp já está na tela ou a galeria está aberta */
 const fab = document.querySelector(".fab"), vis = new Set();
