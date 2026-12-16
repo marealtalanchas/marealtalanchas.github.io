@@ -462,7 +462,7 @@ const CONFIG = {
     { nome: "Gabriel Pereira", desc: "Jogador do Vasco", foto: "fotos/gabriel-pereira.jpg" }
   ],
   // VÍDEO DO DRONE NO TOPO: caminho do vídeo (ex.: "fotos/drone.mp4"). Vazio = mostra a foto.
-  videoTopo: "",
+  videoTopo: "fotos/drone.mp4",
   // EVENTOS: nome, texto curto e o ícone (aniversario, despedida, empresa, jantar, pesca)
   eventos: [
     { nome: "Aniversário", desc: "Comemore no mar com quem você gosta.", ico: "aniversario", msg: "um aniversário" },
@@ -654,10 +654,13 @@ document.getElementById("faq-lista").innerHTML = (CONFIG.faq || []).map(f => ({ 
 /* Vídeo do drone no topo (se houver) */
 if (CONFIG.videoTopo && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) {
   const v = document.createElement("video");
-  Object.assign(v, { src: CONFIG.videoTopo, muted: true, loop: true, autoplay: true, playsInline: true, poster: "fotos/proa-arraial.jpg" });
+  for (const a of ["muted", "loop", "autoplay", "playsinline"]) v.setAttribute(a, "");
+  Object.assign(v, { muted: true, defaultMuted: true, preload: "auto", poster: "fotos/drone-capa.jpg" });
   v.setAttribute("aria-hidden", "true");
+  v.src = CONFIG.videoTopo;
   v.addEventListener("error", () => v.remove());
   document.querySelector(".hero picture").after(v);
+  v.play().catch(() => {});
 }
 
 /* Mini formulário de cotação */
