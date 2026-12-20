@@ -120,7 +120,7 @@ dialog#dlg::backdrop{background:rgba(6,16,32,.75)}
 .shr{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .shr-t{font-weight:700;margin:0 0 8px}
 .shr-l{display:block;font-size:15px;color:var(--mute);margin-bottom:4px}
-#shr-num{width:100%;min-height:46px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#shr-num,.rs-num{width:100%;min-height:46px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .shr-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .sb{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
 .sb svg{width:20px;height:20px}
@@ -619,22 +619,58 @@ document.getElementById("famosos-lista").innerHTML = CONFIG.famosos.map(f => `<f
 /* Roteiros */
 const lista = (arr, falta) => arr.length ? arr.map(p => `<li>${esc(p)}</li>`).join("") : `<li>${ph(falta)}</li>`;
 const roteiros = [
-  { nome: "Cabo Frio", img: "fotos/ilha-proa.jpg",
-    pontos: ["Ilha do Japonês", "Praia do Forte", "Ilha dos Papagaios"],
-    destaques: ["Forte de São Mateus", "Grutas da Ilha dos Papagaios", "Mirante do Forte"] },
-  { nome: "Arraial do Cabo + Cabo Frio", img: "fotos/mar-arraial.jpg",
+  { nome: "Cabo Frio", id: "roteiro-cabo-frio", img: "fotos/ilha-proa.jpg",
+    pontos: ["Ilha do Japonês", "Ilha dos Papagaios"], tituloPontos: "Paradas para mergulho, fotos e churrasco",
+    destaques: ["Praia do Forte (passamos por ela, sem parada)", "Forte de São Mateus", "Grutas da Ilha dos Papagaios", "Mirante do Forte"], tituloDestaques: "Pontos turísticos e panorâmicos no caminho" },
+  { nome: "Arraial do Cabo + Cabo Frio", id: "roteiro-arraial-do-cabo", img: "fotos/mar-arraial.jpg",
     pontos: CONFIG.arraial.pontos, tituloPontos: "Roteiro do passeio",
     destaques: CONFIG.arraial.paradas, tituloDestaques: "Paradas para mergulho, fotos e churrasco" }
 ];
-document.getElementById("roteiros-lista").innerHTML = roteiros.map(r => `
-  <article class="rc">
+const linkRot = r => SITE + "#" + r.id;
+const msgRot = r => [
+  `Olá! Segue o roteiro do passeio de lancha ${r.nome}, da Maré Alta Lanchas:`, "",
+  "Duração: 7 horas (das 10h às 17h ou das 11h às 18h, com pôr do sol)", "",
+  `${r.tituloPontos || "Paradas do passeio"}:`, ...r.pontos.map(p => "• " + p), "",
+  `${r.tituloDestaques || "Pontos turísticos e panorâmicos"}:`, ...r.destaques.map(p => "• " + p), "",
+  "Já incluso: churrasco feito pelo marinheiro, churrasqueira, carvão, cooler com gelo, som e coletes salva-vidas.",
+  "O roteiro pode ser ajustado de acordo com as condições climáticas do dia do passeio.", "",
+  `Veja mais: ${linkRot(r)}`
+].join("\n");
+document.getElementById("roteiros-lista").innerHTML = roteiros.map((r, i) => `
+  <article class="rc" id="${r.id}">
     <div class="top"><img src="${r.img}" alt="Passeio em ${r.nome}" loading="lazy"><span class="dur">7 horas</span><h3>${r.nome}</h3></div>
     <div class="bd">
       <h4>${r.tituloPontos || "Paradas do passeio"}</h4><ul>${lista(r.pontos, "[roteiro Arraial a preencher]")}</ul>
       <h4>${r.tituloDestaques || "Pontos turísticos e panorâmicos"}</h4><ul>${lista(r.destaques, "[roteiro Arraial a preencher]")}</ul>
       <a class="btn btn-wa" style="min-height:48px;font-size:16px;width:100%" href="${wa(`Olá! Vim pelo site da Maré Alta e quero fazer o passeio ${r.nome}.` + MOLDE)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Quero ir para ${r.nome}</a>
+      <div class="shr">
+        <p class="shr-t">Enviar este roteiro para alguém</p>
+        <label class="shr-l" for="rs-num-${i}">WhatsApp de quem vai receber (opcional)</label>
+        <input class="rs-num" id="rs-num-${i}" type="tel" inputmode="tel" placeholder="Ex.: 22 99999-9999" autocomplete="off">
+        <div class="shr-b">
+          <a class="sb sb-wa rs-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Enviar no WhatsApp</a>
+          <button type="button" class="sb rs-cp">Copiar roteiro</button>
+          ${navigator.share ? `<button type="button" class="sb rs-sh">Compartilhar</button>` : ""}
+        </div>
+        <p class="shr-ok rs-ok" role="status"></p>
+      </div>
     </div>
   </article>`).join("");
+document.querySelectorAll("#roteiros-lista .rc").forEach((art, i) => {
+  const r = roteiros[i], n = art.querySelector(".rs-num"), a = art.querySelector(".rs-wa"), ok = art.querySelector(".rs-ok");
+  const upd = () => {
+    let d = n.value.replace(/\D/g, "");
+    if (d && d.length <= 11) d = "55" + d;
+    a.href = `https://wa.me/${d}?text=${encodeURIComponent(msgRot(r))}`;
+  };
+  n.addEventListener("input", upd); upd();
+  art.querySelector(".rs-cp").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(msgRot(r)); ok.textContent = "Roteiro copiado. É só colar na conversa."; }
+    catch { ok.textContent = "Não foi possível copiar. Use o botão Enviar no WhatsApp."; }
+  });
+  const sh = art.querySelector(".rs-sh");
+  if (sh) sh.addEventListener("click", () => navigator.share({ title: "Roteiro " + r.nome + " · Maré Alta Lanchas", text: msgRot(r) }).catch(() => {}));
+});
 
 /* Eventos */
 const icoEv = {
