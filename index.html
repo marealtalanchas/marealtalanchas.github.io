@@ -135,6 +135,12 @@ dialog#dlg::backdrop{background:rgba(6,16,32,.75)}
 .lc p svg{width:18px;height:18px;flex:none}
 .lc a{display:flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;font-size:15px;color:var(--ink);text-decoration-color:var(--sand);text-underline-offset:4px}
 .nota{margin-top:18px;font-size:15px;color:var(--mute)}
+.filtro{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;padding:14px 16px;border-radius:16px;background:var(--navy);color:#fff}
+.filtro[hidden],.lc[hidden]{display:none!important}
+.filtro p{margin:0;flex:1 1 220px;font-size:16px}
+.filtro b{color:var(--sand)}
+.filtro button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sand);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.filtro button.cheio{background:var(--sand);color:var(--navy)}
 
 /* ROTEIROS */
 .rot{background:var(--sand2);color:var(--navy)}
@@ -330,6 +336,7 @@ footer p{margin:6px 0}
   <div class="wrap">
     <h2>Nossas lanchas</h2>
     <p class="lead">Tamanhos diferentes para grupos diferentes. Conta pra gente quantas pessoas vão e indicamos a ideal.</p>
+    <div class="filtro" id="filtro" hidden role="status"><p id="filtro-t"></p><button type="button" class="cheio" id="filtro-todas">Ver todas as lanchas</button><button type="button" id="filtro-cp">Copiar link desta lista</button></div>
     <div class="grid-l" id="lanchas-lista"></div>
     <p class="nota">Não achou a ideal? Fale com a gente pelo WhatsApp e indicamos a melhor para o seu grupo.</p>
     <article class="jet">
@@ -594,9 +601,42 @@ document.getElementById("lanchas-lista").addEventListener("click", e => {
   if (b) abrir(+b.dataset.i);
 });
 /* Link direto: #nome-da-lancha abre a galeria */
+/* Lista por tamanho do grupo: #para-10 mostra as lanchas com fotos que cabem 10 pessoas, da menor para a maior */
+const filtroBox = document.getElementById("filtro");
+let filtroN = 0;
+const linkGrupo = n => SITE + "grupo/" + n + "/";
+const filtrar = n => {
+  filtroN = n;
+  let qtd = 0;
+  CONFIG.lanchas.forEach(l => {
+    const el = document.getElementById(slug(l.nome)), cap = +l.pessoas || 0;
+    const ok = cap >= n && (l.fotos || []).length > 0;
+    el.hidden = !ok; el.style.order = ok ? cap : "";
+    if (ok) qtd++;
+  });
+  document.getElementById("filtro-t").innerHTML = qtd
+    ? `Lanchas para <b>${n} pessoas</b>: ${qtd} ${qtd > 1 ? "opções" : "opção"}, da menor para a maior.`
+    : `Não temos lancha com fotos para <b>${n} pessoas</b> aqui. Fale com a gente no WhatsApp.`;
+  filtroBox.hidden = false;
+  filtroBox.scrollIntoView();
+};
+const semFiltro = () => {
+  filtroN = 0;
+  for (const el of document.querySelectorAll("#lanchas-lista .lc")) { el.hidden = false; el.style.order = ""; }
+  filtroBox.hidden = true;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+};
+document.getElementById("filtro-todas").addEventListener("click", semFiltro);
+document.getElementById("filtro-cp").addEventListener("click", async e => {
+  const t = linkGrupo(filtroN);
+  try { await navigator.clipboard.writeText(t); e.target.textContent = "Link copiado"; } catch { e.target.textContent = t; }
+  setTimeout(() => e.target.textContent = "Copiar link desta lista", 2500);
+});
 const porHash = () => {
   const h = decodeURIComponent(location.hash.slice(1));
   const i = CONFIG.lanchas.findIndex(l => slug(l.nome) === h);
+  const g = h.match(/^para-(\d{1,2})$/);
+  if (g) return filtrar(+g[1]);
   if (i < 0) return;
   document.getElementById(h).scrollIntoView({ block: "center" });
   const l = CONFIG.lanchas[i];
