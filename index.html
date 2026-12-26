@@ -601,7 +601,7 @@ document.getElementById("lanchas-lista").addEventListener("click", e => {
   if (b) abrir(+b.dataset.i);
 });
 /* Link direto: #nome-da-lancha abre a galeria */
-/* Lista por tamanho do grupo: #para-10 mostra as lanchas com fotos que cabem 10 pessoas, da menor para a maior */
+/* Lista por tamanho do grupo: #para-10 mostra só as lanchas com fotos para exatamente 10 pessoas */
 const filtroBox = document.getElementById("filtro");
 let filtroN = 0;
 const linkGrupo = n => SITE + "grupo/" + n + "/";
@@ -610,12 +610,12 @@ const filtrar = n => {
   let qtd = 0;
   CONFIG.lanchas.forEach(l => {
     const el = document.getElementById(slug(l.nome)), cap = +l.pessoas || 0;
-    const ok = cap >= n && (l.fotos || []).length > 0;
+    const ok = cap === n && (l.fotos || []).length > 0;
     el.hidden = !ok; el.style.order = ok ? cap : "";
     if (ok) qtd++;
   });
   document.getElementById("filtro-t").innerHTML = qtd
-    ? `Lanchas para <b>${n} pessoas</b>: ${qtd} ${qtd > 1 ? "opções" : "opção"}, da menor para a maior.`
+    ? `Lanchas para <b>${n} pessoas</b>: ${qtd} ${qtd > 1 ? "opções" : "opção"}.`
     : `Não temos lancha com fotos para <b>${n} pessoas</b> aqui. Fale com a gente no WhatsApp.`;
   filtroBox.hidden = false;
   filtroBox.scrollIntoView();
